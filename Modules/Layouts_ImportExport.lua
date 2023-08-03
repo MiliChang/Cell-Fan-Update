@@ -108,7 +108,7 @@ local function CreateLayoutImportExportFrame()
     textArea = Cell:CreateScrollEditBox(importExportFrame, function(eb, userChanged)
         if userChanged then
             if isImport then
-                wipe(imported)
+                imported = {}
                 local text = eb:GetText()
                 -- check
                 local version, name, data = string.match(text, "^!CELL:(%d+):LAYOUT:([^:]+)!(.+)$")
@@ -161,7 +161,7 @@ local function CreateLayoutImportExportFrame()
         importExportFrame:Hide()
         isImport = false
         exported = ""
-        wipe(imported)
+        imported = {}
         -- hide mask
         Cell.frames.layoutsTab.mask:Hide()
     end)
